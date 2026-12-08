@@ -49,7 +49,7 @@
   const launch = byId('open-whatsapp');
   const fallback = byId('fallback');
   const fallbackLink = byId('fallback-link');
-  const destinationError = byId('destination-error');
+  const destinationError = byId('whatsapp-destination-error');
   const copyStatus = byId('copy-status');
   const errors = new Map();
   let copyState = '';
@@ -88,7 +88,9 @@
 
   function refreshPreview() {
     const lines = fields.flatMap(field => {
-      const value = field.tagName === 'SELECT' ? field.selectedOptions[0]?.textContent : field.value.trim();
+      const value = field.tagName === 'SELECT'
+        ? (field.value ? field.selectedOptions[0]?.textContent : '')
+        : field.value.trim();
       return value ? [`${field.labels[0].textContent}: ${value}`] : [];
     });
     // Replace any unpaired surrogate (e.g. pasted text at a maxlength boundary).
@@ -158,7 +160,11 @@
     if (firstError) { firstError.focus(); return; }
     refreshPreview();
     preview.hidden = false;
-    byId('preview-title').focus();
+    if (iraqURL) {
+      window.location.assign(launch.href);
+    } else {
+      byId('preview-title').focus();
+    }
   });
 
   form.addEventListener('input', event => {
