@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12325C">
   <title data-ar="طلب توريد منتج | معابر">درخواست تأمین محصول | معابر</title>
-  <meta name="description" content="جزئیات نیاز تأمین را وارد و متن پیام واتساپ را پیش از ارسال مرور کنید." data-ar-content="أدخل متطلبات التوريد وراجع نص رسالة واتساب قبل الإرسال.">
+  <meta name="description" content="جزئیات درخواست تأمین را وارد کنید و پیام آماده را مستقیم در واتساپ معابر باز کنید." data-ar-content="أدخل تفاصيل طلب التوريد وافتح الرسالة الجاهزة مباشرةً في واتساب معابر.">
   <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js" defer></script>
@@ -41,15 +41,15 @@
 <div class="field"><label for="quantity" data-ar="الكمية التقريبية">مقدار تقریبی</label><input id="quantity" name="quantity" aria-describedby="quantity-error" required type="text" dir="auto" maxlength="100"><span class="error" id="quantity-error" hidden></span></div>
 <div class="field"><label for="destination" data-ar="الوجهة أو مكان التسليم المطلوب">مقصد یا محل تحویل موردنظر</label><input id="destination" name="destination" aria-describedby="destination-error" required type="text" dir="auto" maxlength="100"><span class="error" id="destination-error" hidden></span></div>
 <div class="field wide"><label for="notes" data-ar="ملاحظات إضافية (اختياري)">توضیحات تکمیلی (اختیاری)</label><textarea id="notes" name="notes" aria-describedby="notes-error" dir="auto" maxlength="350" rows="3"></textarea><span class="error" id="notes-error" hidden></span></div></div>
-  <p class="consent" data-ar="بالضغط على الزر، ستُستخدم المعلومات المدخلة في نص الرسالة التي سيتم إعدادها للإرسال.">با انتخاب دکمه، اطلاعات واردشده در متن پیامی که برای ارسال آماده می‌شود استفاده خواهد شد.</p><button type="submit" class="button primary"><span data-ar="إعداد رسالة الطلب">آماده‌سازی پیام درخواست</span></button>
+  <p class="consent" data-ar="بعد إكمال النموذج، يفتح الزر محادثة معابر في واتساب والرسالة جاهزة. لإرسالها، اضغط على زر الإرسال داخل واتساب.">پس از تکمیل فرم، این دکمه گفت‌وگوی معابر را در واتساپ با متن آماده باز می‌کند. برای ارسال پیام، دکمهٔ «ارسال» را در واتساپ بزنید.</p><button type="submit" class="button primary"><span data-ar="متابعة إلى واتساب">ادامه در واتساپ</span></button>
 </fieldset></form>
 <section id="preview" class="spaced preview" hidden aria-labelledby="preview-title">
   <h3 id="preview-title" tabindex="-1" data-ar="معاينة الرسالة">پیش‌نمایش پیام</h3><p data-ar="لم تُرسل هذه الرسالة بعد. بعد فتح واتساب، أرسلها بنفسك.">این پیام هنوز ارسال نشده است. پس از بازشدن واتساپ، ارسال نهایی را خودتان انجام دهید.</p>
   <textarea id="message" readonly rows="9" dir="auto" aria-labelledby="preview-title"></textarea>
-  <p id="destination-error" class="error" role="status" hidden></p>
+  <p id="whatsapp-destination-error" class="error" role="status" hidden></p>
   <div class="actions"><button type="button" class="button secondary" id="copy-message"><span data-ar="نسخ الرسالة">کپی پیام</span></button><a href="contact.html#iraq" class="button primary" id="open-whatsapp" target="_blank" rel="noopener noreferrer" hidden data-ar="فتح واتساب">بازکردن واتساپ</a></div>
   <p id="copy-status" role="status"></p>
-  <p id="fallback" hidden><span data-ar="إذا لم تُفتح علامة تبويب جديدة، استخدم هذا الرابط:">اگر تب جدید باز نشد، از این پیوند استفاده کنید:</span> <a href="contact.html#iraq" class="text-link" id="fallback-link" data-ar="افتح في علامة التبويب نفسها">بازکردن در همین تب</a></p>
+  <p id="fallback" hidden><span data-ar="إذا لم يُفتح واتساب، استخدم هذا الرابط:">اگر واتساپ باز نشد، از این پیوند استفاده کنید:</span> <a href="contact.html#iraq" class="text-link" id="fallback-link" data-ar="افتح في علامة التبويب نفسها">بازکردن در همین تب</a></p>
 </section>
 </section><div><aside class="note"><h2 data-ar="طريقة استخدام البيانات">شیوهٔ استفاده از داده‌ها</h2><p data-ar="لا يخزّن الموقع بيانات النموذج. ولا تُنقل البيانات خارج الصفحة ما لم تفتح رابط واتساب.">این سایت اطلاعات فرم را ذخیره نمی‌کند. تا وقتی لینک واتساپ را باز نکنید، داده‌های فرم از صفحه خارج نمی‌شوند.</p></aside><div class="spaced"><aside class="note"><h2 data-ar="حدود مسؤولية معابر">حدود مسئولیت معابر</h2><p data-ar="تجمع معابر معلومات وخيارات التوريد لغايات المراجعة والمقارنة. وعلى المشتري والمورّد التحقق مباشرةً من المواصفات والجودة والسعر والتوفر وشروط الدفع والتسليم قبل الاتفاق. ولا تضمن معابر إتمام الصفقة أو تنفيذ التزامات الأطراف الأخرى.">معابر اطلاعات و گزینه‌های تأمین را برای بررسی و مقایسه گردآوری می‌کند. تأیید نهایی مشخصات، کیفیت، قیمت، موجودی، شرایط پرداخت و تحویل باید مستقیماً میان خریدار و عرضه‌کننده انجام شود. معابر نتیجهٔ معامله یا انجام تعهدات طرف‌های دیگر را تضمین نمی‌کند.</p></aside></div></div></div>
 </main>
