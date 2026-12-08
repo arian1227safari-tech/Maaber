@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12325C">
+  <title data-ar="طلب توريد منتج | معابر">درخواست تأمین محصول | معابر</title>
+  <meta name="description" content="جزئیات نیاز تأمین را وارد و متن پیام واتساپ را پیش از ارسال مرور کنید." data-ar-content="أدخل متطلبات التوريد وراجع نص رسالة واتساب قبل الإرسال.">
+  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/translations.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link" data-ar="انتقل إلى المحتوى الرئيسي">رفتن به محتوای اصلی</a>
+<header class="site-header">
+  <div class="wrap header-inner"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32" fill="none"><path d="M5 26V10l13 12 13-12v16M11 26v-4m14 4v-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"/></svg></span><span class="brand-text"><strong>معابر</strong><span lang="en" dir="ltr">MAABER</span></span></a>
+    <nav class="main-nav" aria-label="ناوبری اصلی" data-ar-label="التنقل الرئيسي">
+      <a href="index.html" data-ar="الرئيسية">خانه</a><a href="about.html" data-ar="نبذة عن معابر">دربارهٔ معابر</a>
+      <details class="service-nav"><summary><span data-ar="الخدمات">خدمات</span></summary><div><a href="buyers.html" data-ar="خدمات للمشترين في العراق">خدمات برای خریداران عراقی</a><a href="suppliers.html" data-ar="خدمات للمنتجين والمورّدين في إيران">خدمات برای تولیدکنندگان و عرضه‌کنندگان ایرانی</a></div></details>
+      <a href="products.html" data-ar="المنتجات">محصولات</a><a href="process.html" data-ar="خطوات التعاون">روند همکاری</a><a href="request.html" class="nav-request" aria-current="page" data-ar="إرسال طلب">ثبت درخواست</a><a href="contact.html" data-ar="اتصل بنا">تماس با ما</a>
+    </nav>
+    <div class="languages" role="group" aria-label="انتخاب زبان" data-ar-label="اختيار اللغة" hidden><button type="button" lang="fa" data-lang="fa" aria-pressed="true">فارسی</button><span aria-hidden="true">|</span><button type="button" lang="ar" data-lang="ar" aria-pressed="false">العربية</button></div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-head"><div class="wrap"><p class="eyebrow" data-ar="نموذج المشترين">فرم خریداران</p><h1 data-ar="طلب توريد منتج">درخواست تأمین محصول</h1><p class="lead" data-ar="أدخل المعلومات التالية لإرسال طلبك للمراجعة. ولا يعني إرسال النموذج وحده تأكيد التوفر أو السعر أو إمكانية إتمام الصفقة.">اطلاعات زیر را وارد کنید تا درخواست شما برای بررسی دریافت شود. ارسال فرم به‌تنهایی به‌معنای تأیید موجودی، قیمت یا امکان انجام معامله نیست.</p></div></section>
+<div class="section wrap grid request-layout"><section class="card card-body">
+<h2 data-ar="تفاصيل الطلب">مشخصات درخواست</h2>
+<noscript><p>برای استفاده از فرم، جاوااسکریپت مرورگر را فعال کنید. لاستخدام النموذج، فعّل جافاسكريبت في متصفّحك.</p></noscript>
+<form id="request-form" autocomplete="off" novalidate><fieldset id="request-fields" disabled>
+  <legend data-ar="جميع الحقول مطلوبة باستثناء الحقول التي تحمل كلمة «اختياري».">همهٔ فیلدها به‌جز موارد مشخص‌شده با «اختیاری» لازم‌اند.</legend>
+  <div class="grid form-grid"><div class="field"><label for="fullName" data-ar="الاسم الكامل">نام و نام خانوادگی</label><input id="fullName" name="fullName" aria-describedby="fullName-error" required type="text" dir="auto" maxlength="100"><span class="error" id="fullName-error" hidden></span></div>
+<div class="field"><label for="company" data-ar="اسم الشركة (اختياري)">نام شرکت (اختیاری)</label><input id="company" name="company" aria-describedby="company-error" type="text" dir="auto" maxlength="100"><span class="error" id="company-error" hidden></span></div>
+<div class="field"><label for="country" data-ar="البلد">کشور</label><input id="country" name="country" aria-describedby="country-error" required type="text" dir="auto" maxlength="100"><span class="error" id="country-error" hidden></span></div>
+<div class="field"><label for="city" data-ar="المدينة">شهر</label><input id="city" name="city" aria-describedby="city-error" required type="text" dir="auto" maxlength="100"><span class="error" id="city-error" hidden></span></div>
+<div class="field"><label for="phone" data-ar="رقم الهاتف أو واتساب">شماره تماس یا واتساپ</label><input id="phone" name="phone" aria-describedby="phone-error" required type="tel" dir="ltr" maxlength="26"><span class="error" id="phone-error" hidden></span></div>
+<div class="field"><label for="category" data-ar="نوع المنتج أو فئته">نوع یا دسته‌بندی محصول</label><select id="category" name="category" aria-describedby="category-error" required><option value="" data-ar="اختر الفئة">انتخاب گروه</option><option value="tanks" data-ar="الخزانات والصهاريج والهياكل الصناعية">مخازن، تانکرها و سازه‌های صنعتی</option><option value="building" data-ar="مواد البناء والمنتجات الإنشائية">مصالح ساختمانی و محصولات عمرانی</option><option value="pipes" data-ar="الأنابيب والوصلات ومعدات التأسيسات">لوله، اتصالات و تجهیزات تأسیساتی</option><option value="packaging" data-ar="البلاستيك والبوليمرات والتغليف">پلاستیک، پلیمر و بسته‌بندی</option><option value="agriculture" data-ar="الآلات والمدخلات الزراعية">ماشین‌آلات و نهاده‌های کشاورزی</option><option value="food" data-ar="المنتجات الغذائية والزراعية">محصولات غذایی و کشاورزی</option><option value="chemicals" data-ar="المواد الكيميائية والمنظفات والدهانات">مواد شیمیایی، شوینده و رنگ</option><option value="electric" data-ar="الأسلاك والكابلات والمعدات الكهربائية">سیم، کابل و تجهیزات برق</option><option value="wood" data-ar="الأثاث والخشب والأبواب والنوافذ">مبلمان، چوب و در و پنجره</option><option value="appliances" data-ar="الأجهزة المنزلية ومعدات التبريد والتدفئة">لوازم خانگی و تجهیزات سرمایش و گرمایش</option><option value="other" data-ar="فئات أخرى">سایر گروه‌ها</option></select><span class="error" id="category-error" hidden></span></div>
+<div class="field wide"><label for="specs" data-ar="المواصفات المطلوبة">مشخصات موردنیاز</label><textarea id="specs" name="specs" aria-describedby="specs-error" required dir="auto" maxlength="550" rows="3"></textarea><span class="error" id="specs-error" hidden></span></div>
+<div class="field"><label for="quantity" data-ar="الكمية التقريبية">مقدار تقریبی</label><input id="quantity" name="quantity" aria-describedby="quantity-error" required type="text" dir="auto" maxlength="100"><span class="error" id="quantity-error" hidden></span></div>
+<div class="field"><label for="destination" data-ar="الوجهة أو مكان التسليم المطلوب">مقصد یا محل تحویل موردنظر</label><input id="destination" name="destination" aria-describedby="destination-error" required type="text" dir="auto" maxlength="100"><span class="error" id="destination-error" hidden></span></div>
+<div class="field wide"><label for="notes" data-ar="ملاحظات إضافية (اختياري)">توضیحات تکمیلی (اختیاری)</label><textarea id="notes" name="notes" aria-describedby="notes-error" dir="auto" maxlength="350" rows="3"></textarea><span class="error" id="notes-error" hidden></span></div></div>
+  <p class="consent" data-ar="بالضغط على الزر، ستُستخدم المعلومات المدخلة في نص الرسالة التي سيتم إعدادها للإرسال.">با انتخاب دکمه، اطلاعات واردشده در متن پیامی که برای ارسال آماده می‌شود استفاده خواهد شد.</p><button type="submit" class="button primary"><span data-ar="إعداد رسالة الطلب">آماده‌سازی پیام درخواست</span></button>
+</fieldset></form>
+<section id="preview" class="spaced preview" hidden aria-labelledby="preview-title">
+  <h3 id="preview-title" tabindex="-1" data-ar="معاينة الرسالة">پیش‌نمایش پیام</h3><p data-ar="لم تُرسل هذه الرسالة بعد. بعد فتح واتساب، أرسلها بنفسك.">این پیام هنوز ارسال نشده است. پس از بازشدن واتساپ، ارسال نهایی را خودتان انجام دهید.</p>
+  <textarea id="message" readonly rows="9" dir="auto" aria-labelledby="preview-title"></textarea>
+  <p id="destination-error" class="error" role="status" hidden></p>
+  <div class="actions"><button type="button" class="button secondary" id="copy-message"><span data-ar="نسخ الرسالة">کپی پیام</span></button><a href="contact.html#iraq" class="button primary" id="open-whatsapp" target="_blank" rel="noopener noreferrer" hidden data-ar="فتح واتساب">بازکردن واتساپ</a></div>
+  <p id="copy-status" role="status"></p>
+  <p id="fallback" hidden><span data-ar="إذا لم تُفتح علامة تبويب جديدة، استخدم هذا الرابط:">اگر تب جدید باز نشد، از این پیوند استفاده کنید:</span> <a href="contact.html#iraq" class="text-link" id="fallback-link" data-ar="افتح في علامة التبويب نفسها">بازکردن در همین تب</a></p>
+</section>
+</section><div><aside class="note"><h2 data-ar="طريقة استخدام البيانات">شیوهٔ استفاده از داده‌ها</h2><p data-ar="لا يخزّن الموقع بيانات النموذج. ولا تُنقل البيانات خارج الصفحة ما لم تفتح رابط واتساب.">این سایت اطلاعات فرم را ذخیره نمی‌کند. تا وقتی لینک واتساپ را باز نکنید، داده‌های فرم از صفحه خارج نمی‌شوند.</p></aside><div class="spaced"><aside class="note"><h2 data-ar="حدود مسؤولية معابر">حدود مسئولیت معابر</h2><p data-ar="تجمع معابر معلومات وخيارات التوريد لغايات المراجعة والمقارنة. وعلى المشتري والمورّد التحقق مباشرةً من المواصفات والجودة والسعر والتوفر وشروط الدفع والتسليم قبل الاتفاق. ولا تضمن معابر إتمام الصفقة أو تنفيذ التزامات الأطراف الأخرى.">معابر اطلاعات و گزینه‌های تأمین را برای بررسی و مقایسه گردآوری می‌کند. تأیید نهایی مشخصات، کیفیت، قیمت، موجودی، شرایط پرداخت و تحویل باید مستقیماً میان خریدار و عرضه‌کننده انجام شود. معابر نتیجهٔ معامله یا انجام تعهدات طرف‌های دیگر را تضمین نمی‌کند.</p></aside></div></div></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+  <div><a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32" fill="none"><path d="M5 26V10l13 12 13-12v16M11 26v-4m14 4v-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"/></svg></span><span class="brand-text"><strong>معابر</strong><span lang="en" dir="ltr">MAABER</span></span></a><p data-ar="معابر؛ جمع وتصنيف خيارات التوريد لمراجعتها ومقارنتها بين المشترين والمورّدين في إيران والعراق.">معابر؛ گردآوری و دسته‌بندی گزینه‌های تأمین برای بررسی و مقایسه میان خریداران و عرضه‌کنندگان ایران و عراق.</p></div>
+  <div><h2 data-ar="روابط سريعة">دسترسی سریع</h2><a href="about.html" data-ar="نبذة عن معابر">دربارهٔ معابر</a><a href="buyers.html" data-ar="خدمات للمشترين في العراق">خدمات برای خریداران عراقی</a><a href="suppliers.html" data-ar="خدمات للمنتجين والمورّدين في إيران">خدمات برای تولیدکنندگان و عرضه‌کنندگان ایرانی</a><a href="contact.html" data-ar="اتصل بنا">تماس با ما</a></div>
+  <div><h2 data-ar="الطلبات والتواصل">درخواست و ارتباط</h2><a href="process.html" data-ar="خطوات التعاون">روند همکاری</a><a href="request.html" data-ar="إرسال طلب توريد">ثبت درخواست تأمین</a><a href="products.html" data-ar="فئات المنتجات">دسته‌بندی محصولات</a></div>
+</div><div class="wrap footer-end"><bdi dir="ltr">@maaber_trading</bdi><a href="https://www.instagram.com/maaber_trading/" class="instagram" target="_blank" rel="noopener noreferrer" data-ar="تابعونا على إنستغرام">صفحهٔ ما در اینستاگرام</a></div></footer>
+</body>
+</html>
