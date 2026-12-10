@@ -14,6 +14,7 @@
   function refreshMenu() {
     const ar = root.lang === 'ar';
     menu.textContent = open ? (ar ? 'إغلاق' : 'بستن') : (ar ? 'القائمة' : 'منو');
+    menu.setAttribute('aria-label', open ? (ar ? 'إغلاق قائمة التنقل' : 'بستن منوی ناوبری') : (ar ? 'فتح قائمة التنقل' : 'بازکردن منوی ناوبری'));
     menu.setAttribute('aria-expanded', String(open));
     nav.hidden = mobile.matches && !open;
     menu.hidden = !mobile.matches;
@@ -36,6 +37,25 @@
   header.querySelector('.service-nav').addEventListener('keydown', event => {
     if (event.key === 'Escape' && event.target.closest('.service-nav')) event.stopPropagation();
   });
+
+  const iraqNumber = window.MAABER_CONFIG?.iraqWhatsApp;
+  if (iraqNumber && /^9647\d{9}$/.test(iraqNumber)) {
+    const whatsapp = document.createElement('a');
+    whatsapp.className = 'floating-whatsapp';
+    whatsapp.href = `https://wa.me/${iraqNumber}?text=${encodeURIComponent('السلام عليكم، أود الاستفسار عن توريد البضائع من إيران')}`;
+    whatsapp.target = '_blank';
+    whatsapp.rel = 'noopener noreferrer';
+    whatsapp.innerHTML = '<span aria-hidden="true">☏</span><span class="whatsapp-label"></span>';
+    const label = whatsapp.querySelector('.whatsapp-label');
+    const refreshWhatsapp = () => {
+      const ar = root.lang === 'ar';
+      label.textContent = ar ? 'واتساب' : 'واتساپ';
+      whatsapp.setAttribute('aria-label', ar ? 'تواصل مع معابر عبر واتساب' : 'تماس با معابر از طریق واتساپ');
+    };
+    refreshWhatsapp();
+    new MutationObserver(refreshWhatsapp).observe(root, {attributes:true, attributeFilter:['lang']});
+    document.body.append(whatsapp);
+  }
 
   function picker(container, controls, buttons, panels) {
     const group = container.querySelector(controls);

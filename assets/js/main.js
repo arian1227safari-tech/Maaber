@@ -8,7 +8,7 @@
   const languages = document.querySelector('.languages');
   const switchers = document.querySelectorAll('[data-lang]');
   const messages = window.MAABER_MESSAGES;
-  let language = 'fa';
+  let language = root.lang === 'ar' ? 'ar' : 'fa';
 
   const translatable = [
     ['[data-ar]', 'textContent', 'ar'],
@@ -16,7 +16,15 @@
     ['[data-ar-content]', 'content', 'arContent'],
     ['[data-ar-label]', 'aria-label', 'arLabel']
   ].flatMap(([selector, property, source]) => [...document.querySelectorAll(selector)].map(el => ({
-    el, property, ar: el.dataset[source], fa: property === 'textContent' ? el.textContent : el.getAttribute(property)
+    el, property, ar: el.dataset[source], fa: property === 'textContent'
+      ? (el.dataset.fa || el.textContent)
+      : property === 'content'
+        ? (el.dataset.faContent || el.getAttribute(property))
+        : property === 'alt'
+          ? (el.dataset.faAlt || el.getAttribute(property))
+          : property === 'aria-label'
+            ? (el.dataset.faLabel || el.getAttribute(property))
+            : el.getAttribute(property)
   })));
 
   const iraqNumber = window.MAABER_CONFIG?.iraqWhatsApp;
@@ -116,6 +124,16 @@
       if (entry.property === 'textContent') entry.el.textContent = entry[language];
       else entry.el.setAttribute(entry.property, entry[language]);
     }
+    const titleEntry = translatable.find(entry => entry.el.tagName === 'TITLE');
+    const descriptionEntry = translatable.find(entry => entry.el.matches('meta[name="description"]'));
+    if (titleEntry) document.title = language === 'ar' ? titleEntry.ar : titleEntry.fa;
+    if (descriptionEntry) descriptionEntry.el.content = language === 'ar' ? descriptionEntry.ar : descriptionEntry.fa;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogTitle && titleEntry) ogTitle.content = document.title;
+    if (ogDescription && descriptionEntry) ogDescription.content = descriptionEntry.el.content;
+    if (ogLocale) ogLocale.content = language === 'ar' ? 'ar_IQ' : 'fa_IR';
     for (const button of switchers) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     for (const [field, code] of errors) setError(field, code);
     if (preview && !preview.hidden) {
@@ -129,7 +147,10 @@
     setLanguage(button.dataset.lang);
     try { localStorage.setItem(languageKey, language); } catch { /* Optional preference. */ }
   });
-  try { setLanguage(localStorage.getItem(languageKey)); } catch { setLanguage('fa'); }
+  try {
+    const arabicRoute = /^\/ar(?:\/|$)/.test(location.pathname);
+    setLanguage(arabicRoute ? 'ar' : (localStorage.getItem(languageKey) || language));
+  } catch { setLanguage(language); }
   languages.hidden = false;
   if (!form) return;
 
